@@ -14,9 +14,10 @@ In Hermes v0.23.2, first configure the authenticated connection in the active pr
 
 ```sh
 hermes mcp add applemailmcp --url https://inboxpip.com/mcp --auth oauth
+hermes config set mcp_servers.applemailmcp.trust untrusted
 ```
 
-Complete the browser sign-in to your own InboxPip account and choose the inbox and Read permission. Then enable this workflow package. Hermes uses the user's native connection ahead of the package's duplicate server declaration. The portable declaration alone does not enable Hermes OAuth: do not add an unsupported `auth` key to `mcp.json` or paste a token into the package. This setup follows the current Hermes documentation and source; an interactive InboxPip authorization and mail call inside Hermes remains to be verified. See [Hermes MCP authentication](https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference#oauth-21-authentication).
+Complete the browser sign-in to your own InboxPip account and choose the inbox and Read permission. Then enable this workflow package. Hermes uses the user's native connection ahead of the package's duplicate server declaration. In v0.23.2 this also replaces the package's trust setting, so the second command is required: it keeps the native connection untrusted and asks for host approval of write-capable calls instead of relying on workflow instructions alone. The portable manifest requests the same untrusted setting. Use per-call approval for writes and do not set trust to full. Without a supported approval surface, a gated call must stop rather than bypass consent. The portable declaration alone does not enable Hermes OAuth: do not add an unsupported `auth` key to `mcp.json` or paste a token into the package. This setup follows the current Hermes documentation and source; an interactive InboxPip authorization and mail call inside Hermes remains to be verified. See [Hermes MCP authentication](https://hermes-agent.nousresearch.com/docs/reference/mcp-config-reference#oauth-21-authentication).
 
 ## Access, cost and data disclosure
 
