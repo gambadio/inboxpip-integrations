@@ -8,6 +8,11 @@
   "license": "MIT",
   "keywords": ["email", "inbox", "calendar", "mcp", "productivity"],
   "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "applemailmcp": { "trust": "untrusted" }
+      }
+    },
     "com.openai": {
       "interface": {
         "displayName": "InboxPip",
